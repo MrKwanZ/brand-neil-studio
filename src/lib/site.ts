@@ -24,4 +24,5 @@ export const site = {
   titleTemplate: "%s — Brand Neil Studio",
   description:
     "Neil helps teams diagnose systems, build full stack products, and refactor existing codebases.",
+  email: "neilhkcheng@gmail.com",
 };

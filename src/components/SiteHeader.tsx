@@ -3,50 +3,76 @@
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { useEffect, useId, useState, type MouseEvent } from "react";
+import { useEffect, useId, useRef, useState, type MouseEvent } from "react";
 import { Menu, X } from "lucide-react";
-import { contactSection, observedSectionIds, pageSections, sectionHref } from "@/lib/sections";
+import {
+  contactSection,
+  observedSectionIds,
+  pageSections,
+  resolveActiveSection,
+  sectionHref,
+} from "@/lib/sections";
 
 export function SiteHeader() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [menuPath, setMenuPath] = useState(pathname);
   const [activeId, setActiveId] = useState<string | null>(null);
+  const [scrolled, setScrolled] = useState(false);
+  const pendingSectionId = useRef<string | null>(null);
   const menuId = useId();
+  const menuButtonId = useId();
   const menuOpen = open && menuPath === pathname;
-  const currentId = pathname === "/" ? activeId : null;
+  const onProjectsRoute = pathname === "/projects" || pathname.startsWith("/projects/");
+  const currentId = pathname === "/" ? activeId : onProjectsRoute ? "projects" : null;
 
   const closeMenu = () => setOpen(false);
+
+  useEffect(() => {
+    const updateScrolled = () => setScrolled(window.scrollY > 8);
+    updateScrolled();
+    window.addEventListener("scroll", updateScrolled, { passive: true });
+    return () => window.removeEventListener("scroll", updateScrolled);
+  }, [pathname]);
 
   useEffect(() => {
     if (pathname !== "/") {
       return;
     }
 
-    const nodes = observedSectionIds
-      .map((id) => document.getElementById(id))
-      .filter((node): node is HTMLElement => Boolean(node));
+    const updateActiveSection = () => {
+      const nextId = resolveActiveSection(observedSectionIds, (id) => {
+        const node = document.getElementById(id);
+        return node ? node.getBoundingClientRect().top : null;
+      });
 
-    if (nodes.length === 0) {
-      return;
-    }
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-
-        const nextId = visible[0]?.target.id;
-        if (nextId) {
-          setActiveId(nextId);
+      if (pendingSectionId.current) {
+        if (nextId === pendingSectionId.current) {
+          pendingSectionId.current = null;
+        } else {
+          setActiveId(pendingSectionId.current);
+          return;
         }
-      },
-      { rootMargin: "-30% 0px -55% 0px", threshold: [0.1, 0.25, 0.5] },
-    );
+      }
 
-    nodes.forEach((node) => observer.observe(node));
-    return () => observer.disconnect();
+      setActiveId(nextId);
+    };
+
+    const onScrollEnd = () => {
+      pendingSectionId.current = null;
+      updateActiveSection();
+    };
+
+    updateActiveSection();
+    window.addEventListener("scroll", updateActiveSection, { passive: true });
+    window.addEventListener("scrollend", onScrollEnd);
+    window.addEventListener("resize", updateActiveSection);
+
+    return () => {
+      window.removeEventListener("scroll", updateActiveSection);
+      window.removeEventListener("scrollend", onScrollEnd);
+      window.removeEventListener("resize", updateActiveSection);
+    };
   }, [pathname]);
 
   useEffect(() => {
@@ -57,6 +83,32 @@ export function SiteHeader() {
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         setOpen(false);
+        document.getElementById(menuButtonId)?.focus();
+        return;
+      }
+
+      if (event.key !== "Tab") {
+        return;
+      }
+
+      const menu = document.getElementById(menuId);
+      if (!menu) {
+        return;
+      }
+
+      const focusable = [...menu.querySelectorAll<HTMLElement>("a[href], button:not([disabled])")];
+      if (focusable.length === 0) {
+        return;
+      }
+
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last?.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first?.focus();
       }
     };
 
@@ -77,7 +129,7 @@ export function SiteHeader() {
       window.removeEventListener("keydown", onKeyDown);
       media.removeEventListener("change", onChange);
     };
-  }, [menuOpen]);
+  }, [menuButtonId, menuId, menuOpen]);
 
   const onSectionClick = (event: MouseEvent<HTMLAnchorElement>, id: string) => {
     closeMenu();
@@ -92,6 +144,7 @@ export function SiteHeader() {
     }
 
     event.preventDefault();
+    pendingSectionId.current = id;
     target.scrollIntoView({
       behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
       block: "start",
@@ -113,24 +166,46 @@ export function SiteHeader() {
       behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
     });
     window.history.pushState(null, "", "/");
+    pendingSectionId.current = null;
     setActiveId(null);
   };
 
   return (
     <header className="fixed inset-x-0 top-4 z-50 px-4 md:top-6">
-      <div className="mx-auto flex max-w-300 justify-center">
-        <div className="shadow-nav relative z-50 flex w-full items-center justify-between gap-4 rounded-full border border-white/80 bg-surface/80 px-3 py-2 backdrop-blur-md md:w-auto md:gap-8 md:px-5 md:py-2.5">
+      <div className="relative mx-auto flex max-w-300 items-center justify-between px-4 md:justify-center md:px-0">
+        <div
+          aria-hidden="true"
+          className={`pointer-events-none absolute inset-x-0 top-1/2 h-14 -translate-y-1/2 rounded-full bg-white/50 shadow-nav backdrop-blur-md transition-opacity duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none md:hidden ${
+            scrolled || menuOpen ? "opacity-100" : "opacity-0"
+          }`}
+        />
+        <Link
+          href="/"
+          onClick={onHomeClick}
+          aria-label="Neil, back to top"
+          className="relative z-50 shrink-0 md:hidden"
+        >
+          <Image
+            src="/neil-notion.png"
+            alt=""
+            width={40}
+            height={40}
+            className="size-11 rounded-full object-cover"
+          />
+        </Link>
+
+        <div className="shadow-nav relative z-50 hidden items-center gap-8 rounded-full border border-white/80 bg-surface/80 px-5 py-2.5 backdrop-blur-md md:flex">
           <Link href="/" onClick={onHomeClick} aria-label="Neil, back to top" className="shrink-0">
             <Image
               src="/neil-notion.png"
               alt=""
               width={40}
               height={40}
-              className="size-10 rounded-full object-cover"
+              className="size-11 rounded-full object-cover"
             />
           </Link>
 
-          <nav className="hidden items-center gap-8 md:flex" aria-label="Primary">
+          <nav className="flex items-center gap-8" aria-label="Primary">
             {pageSections.map((section) => (
               <Link
                 key={section.id}
@@ -155,25 +230,26 @@ export function SiteHeader() {
               {contactSection.label}
             </Link>
           </nav>
-
-          <button
-            type="button"
-            className="inline-flex size-12 items-center justify-center rounded-full transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-sand md:hidden"
-            onClick={() => {
-              setMenuPath(pathname);
-              setOpen((value) => !value);
-            }}
-            aria-label={menuOpen ? "Close navigation" : "Open navigation"}
-            aria-expanded={menuOpen}
-            aria-controls={menuId}
-          >
-            <span
-              className={`inline-flex transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${menuOpen ? "rotate-90" : ""}`}
-            >
-              {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-            </span>
-          </button>
         </div>
+
+        <button
+          id={menuButtonId}
+          type="button"
+          className="relative z-50 inline-flex size-12 items-center justify-center rounded-full transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-sand md:hidden"
+          onClick={() => {
+            setMenuPath(pathname);
+            setOpen((value) => !value);
+          }}
+          aria-label={menuOpen ? "Close navigation" : "Open navigation"}
+          aria-expanded={menuOpen}
+          aria-controls={menuId}
+        >
+          <span
+            className={`inline-flex transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${menuOpen ? "rotate-90" : ""}`}
+          >
+            {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </span>
+        </button>
       </div>
 
       {menuOpen ? (
@@ -182,7 +258,7 @@ export function SiteHeader() {
           className="fixed inset-0 z-40 overflow-y-auto bg-background/95 px-6 pt-28 pb-10 backdrop-blur-xl md:hidden"
           aria-label="Mobile"
         >
-          <div className="mx-auto flex max-w-300 flex-col gap-2">
+          <div className="mx-auto flex max-w-300 flex-col items-end gap-2 text-right">
             {pageSections.map((section, index) => (
               <div
                 key={section.id}
@@ -203,16 +279,6 @@ export function SiteHeader() {
                 </Link>
               </div>
             ))}
-            <div className="rise-in" style={{ animationDelay: `${pageSections.length * 60}ms` }}>
-              <Link
-                href={sectionHref(contactSection.id)}
-                onClick={(event) => onSectionClick(event, contactSection.id)}
-                className="btn-primary mt-4"
-                aria-current={currentId === contactSection.id ? "location" : undefined}
-              >
-                {contactSection.label}
-              </Link>
-            </div>
           </div>
         </nav>
       ) : null}

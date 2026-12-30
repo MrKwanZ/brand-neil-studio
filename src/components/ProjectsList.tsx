@@ -29,42 +29,43 @@ export function ProjectsList({
   variant?: "stories" | "archive";
 }) {
   const isStories = variant === "stories";
+  const Heading = isStories ? "h2" : "h1";
 
   return (
-    <PageSection id={isStories ? "work" : "project"} labelledBy="project-heading">
+    <PageSection id={isStories ? "projects" : "project"} labelledBy="project-heading">
       <div className="mx-auto w-full max-w-300">
         <Reveal>
-          <h2
+          <Heading
             id="project-heading"
             className="mt-4 max-w-170 text-4xl leading-10 font-medium text-balance md:text-5xl md:leading-none"
           >
-            {isStories ? "Selected Works" : "Projects"}
-          </h2>
+            Projects
+          </Heading>
           {isStories ? (
             <p className="mt-4 max-w-170 text-base leading-6 text-pretty text-muted-foreground">
-              Things that I have worked.
+              Personal products I have designed and built.
             </p>
           ) : null}
         </Reveal>
 
-        <ProjectGroup title="Projects" projects={projects} variant={variant} />
+        <ProjectGroup projects={projects} variant={variant} />
 
-        <Reveal delay={120}>
-          <Link href="/projects" className="btn-text mt-8">
-            Browse the full archive
-          </Link>
-        </Reveal>
+        {isStories ? (
+          <Reveal delay={120} className="mt-8 flex justify-end">
+            <Link href="/projects" className="btn-secondary">
+              Browse the full archive
+            </Link>
+          </Reveal>
+        ) : null}
       </div>
     </PageSection>
   );
 }
 
 function ProjectGroup({
-  title,
   projects,
   variant,
 }: {
-  title: string;
   projects: ProjectListItem[];
   variant: "stories" | "archive";
 }) {
@@ -78,17 +79,20 @@ function ProjectGroup({
         <div className="mt-8 space-y-10">
           {projects.map((project, index) => (
             <Reveal key={project.slug} delay={index * 80}>
-              <article className="rounded-[40px] bg-card p-6 md:p-8">
+              <Link
+                href={`/projects/${project.slug}`}
+                className="block rounded-[40px] bg-card p-6 md:p-8"
+              >
                 <div className="flex justify-end">
                   <ProjectAvailabilityMark status={project.availability} />
                 </div>
-                <div className="mt-4 grid items-center gap-8 md:grid-cols-[220px_1fr]">
-                  <div className="relative mx-auto size-52 overflow-hidden rounded-full bg-sand">
+                <div className="mt-4 grid items-center gap-8 md:grid-cols-[minmax(0,1.1fr)_1fr]">
+                  <div className="relative aspect-16/10 overflow-hidden rounded-[40px] bg-sand">
                     <Image
                       src={project.image}
                       alt={`${project.title} product screen`}
                       fill
-                      sizes="208px"
+                      sizes="(min-width: 768px) 40vw, 100vw"
                       className="object-cover object-top"
                     />
                   </div>
@@ -100,13 +104,13 @@ function ProjectGroup({
                     <p className="mt-3 text-pretty text-sm text-muted-foreground">
                       {project.outcome}
                     </p>
-                    <Link href={`/projects/${project.slug}`} className="btn-text mt-4">
+                    <span className="btn-text mt-4">
                       Read the build
                       <ArrowUpRight className="h-4 w-4" />
-                    </Link>
+                    </span>
                   </div>
                 </div>
-              </article>
+              </Link>
             </Reveal>
           ))}
         </div>
@@ -136,7 +140,7 @@ function ProjectGroup({
                   </p>
                   <h3 className="mt-3 flex items-center gap-1 text-2xl leading-8 font-medium">
                     {project.title}
-                    <ArrowUpRight className="h-4 w-4 opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+                    <ArrowUpRight className="h-4 w-4" />
                   </h3>
                   <p className="mt-3 text-pretty text-sm text-muted-foreground">
                     {project.summary}

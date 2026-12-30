@@ -13,14 +13,14 @@ export function ContactContent() {
             id="contact-heading"
             className="mt-4 max-w-170 text-4xl leading-10 font-medium text-balance md:text-5xl md:leading-none"
           >
-            Start a conversation
+            Start a project
           </h2>
           <div className="mt-4 max-w-170 space-y-4 text-pretty text-muted-foreground">
             <p>
-              Share your name, the kind of work, and the current challenge you are facing.
+              Share your name, email, the kind of work, and the current challenge you are facing.
             </p>
             <p>
-              I read every note and reply.
+              I read every note and reply. The next step is a short call or a written diagnosis.
             </p>
           </div>
         </Reveal>

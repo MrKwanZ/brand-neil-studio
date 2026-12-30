@@ -21,7 +21,7 @@ const services: {
     eyebrow: "Discovery",
     title: "Technical Consultation",
     intervention:
-      "Need an advice on digital transformation? I can help you sort out your problems and provide a solution.",
+      "Need advice on a digital product or system? I can diagnose the problem and recommend a path.",
     image: consultancyImage,
     imageAlt: "People reviewing a product sketch across laptops and paper",
   },
@@ -56,6 +56,10 @@ export function ServicesSection() {
           >
             Services
           </h2>
+          <p className="mt-4 max-w-170 text-pretty text-muted-foreground">
+            I help clients diagnose a system, build the agreed product, or refactor the code that is
+            getting in the way.
+          </p>
         </Reveal>
 
         <div className="relative mt-16">
@@ -86,9 +90,9 @@ export function ServicesSection() {
                     <h3 className="mt-3 max-w-xs text-2xl leading-8 font-medium text-balance">
                       {item.title}
                     </h3>
-                    <dl className="mt-4 max-w-xs space-y-3 text-sm leading-5 text-muted-foreground">
-                      <dd className="text-pretty">{item.intervention}</dd>
-                    </dl>
+                    <p className="mt-4 max-w-xs text-sm leading-5 text-pretty text-muted-foreground">
+                      {item.intervention}
+                    </p>
                   </Reveal>
                 </li>
               );

@@ -1,0 +1,421 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-30T04:50:00.000Z",
+  "title": "Design System: Brand Neil Studio",
+  "extensions": {
+    "colorMeta": {
+      "canvas": {
+        "role": "neutral",
+        "displayName": "Canvas",
+        "canonical": "oklch(0.953 0.006 75)",
+        "tonalRamp": [
+          "#0c0b0a",
+          "#2b2826",
+          "#4a4744",
+          "#6b6865",
+          "#8e8c88",
+          "#b3b1ad",
+          "#d3d0cd",
+          "#efeeec"
+        ]
+      },
+      "ink": {
+        "role": "primary",
+        "displayName": "Ink",
+        "canonical": "oklch(0.205 0.004 75)",
+        "tonalRamp": [
+          "#0c0b0a",
+          "#2a2927",
+          "#494745",
+          "#6a6966",
+          "#8d8c89",
+          "#b2b1ae",
+          "#d2d1ce",
+          "#efeeed"
+        ]
+      },
+      "lifted": {
+        "role": "neutral",
+        "displayName": "Lifted",
+        "canonical": "oklch(0.985 0.003 80)",
+        "tonalRamp": [
+          "#0b0b0a",
+          "#2a2927",
+          "#484746",
+          "#6a6967",
+          "#8d8c8a",
+          "#b2b1af",
+          "#d2d1cf",
+          "#efeeed"
+        ]
+      },
+      "sand": {
+        "role": "neutral",
+        "displayName": "Sand",
+        "canonical": "oklch(0.94 0.01 78)",
+        "tonalRamp": [
+          "#0c0b09",
+          "#2c2823",
+          "#4b4742",
+          "#6c6863",
+          "#8f8b86",
+          "#b5b0aa",
+          "#d5d0ca",
+          "#f0eeeb"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Muted",
+        "canonical": "oklch(0.93 0.008 78)",
+        "tonalRamp": [
+          "#0c0b09",
+          "#2b2825",
+          "#4a4743",
+          "#6b6864",
+          "#8f8c87",
+          "#b4b0ab",
+          "#d4d0cb",
+          "#f0eeec"
+        ]
+      },
+      "muted-ink": {
+        "role": "neutral",
+        "displayName": "Muted Ink",
+        "canonical": "oklch(0.51 0.004 75)",
+        "tonalRamp": [
+          "#0c0b0a",
+          "#2a2927",
+          "#494745",
+          "#6a6966",
+          "#8d8c89",
+          "#b2b1ae",
+          "#d2d1ce",
+          "#efeeed"
+        ]
+      },
+      "secondary": {
+        "role": "neutral",
+        "displayName": "Secondary fill",
+        "canonical": "oklch(0.94 0.008 78)",
+        "tonalRamp": [
+          "#0c0b09",
+          "#2b2825",
+          "#4a4743",
+          "#6b6864",
+          "#8f8c87",
+          "#b4b0ab",
+          "#d4d0cb",
+          "#f0eeec"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Surface",
+        "canonical": "oklch(1 0 0)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#292929",
+          "#484848",
+          "#696969",
+          "#8c8c8c",
+          "#b1b1b1",
+          "#d1d1d1",
+          "#eeeeee"
+        ]
+      },
+      "arc": {
+        "role": "secondary",
+        "displayName": "Arc",
+        "canonical": "oklch(0.7 0.16 45)",
+        "tonalRamp": [
+          "#210000",
+          "#5f0000",
+          "#871600",
+          "#af4000",
+          "#d8662a",
+          "#ff8c53",
+          "#ffac74",
+          "#ffe0c7"
+        ]
+      },
+      "clay": {
+        "role": "secondary",
+        "displayName": "Clay",
+        "canonical": "oklch(0.45 0.11 42)",
+        "tonalRamp": [
+          "#1b0300",
+          "#510900",
+          "#762e0d",
+          "#9c5132",
+          "#c47455",
+          "#ec9979",
+          "#ffb998",
+          "#ffe4d5"
+        ]
+      },
+      "live": {
+        "role": "tertiary",
+        "displayName": "Live",
+        "canonical": "oklch(0.62 0.17 145)",
+        "tonalRamp": [
+          "#001200",
+          "#003a00",
+          "#005c00",
+          "#00801a",
+          "#37a643",
+          "#61cc69",
+          "#83ee88",
+          "#cffdcf"
+        ]
+      },
+      "soon": {
+        "role": "tertiary",
+        "displayName": "Soon",
+        "canonical": "oklch(0.72 0.16 55)",
+        "tonalRamp": [
+          "#1f0000",
+          "#5c0000",
+          "#832000",
+          "#ab4700",
+          "#d36c00",
+          "#fd923e",
+          "#ffb261",
+          "#ffe3c1"
+        ]
+      },
+      "destructive": {
+        "role": "tertiary",
+        "displayName": "Destructive",
+        "canonical": "oklch(0.55 0.19 27)",
+        "tonalRamp": [
+          "#250000",
+          "#6a0000",
+          "#940000",
+          "#be2323",
+          "#e95048",
+          "#ff786c",
+          "#ff998b",
+          "#ffd9d0"
+        ]
+      },
+      "destructive-ink": {
+        "role": "neutral",
+        "displayName": "Destructive Ink",
+        "canonical": "oklch(0.98 0.01 86)",
+        "tonalRamp": [
+          "#0c0b09",
+          "#2b2825",
+          "#4a4743",
+          "#6b6864",
+          "#8f8c87",
+          "#b4b0ab",
+          "#d4d0cb",
+          "#f0eeec"
+        ]
+      },
+      "border": {
+        "role": "neutral",
+        "displayName": "Border",
+        "canonical": "oklch(0.86 0.01 78)",
+        "tonalRamp": [
+          "#0c0b09",
+          "#2c2823",
+          "#4b4742",
+          "#6c6863",
+          "#8f8b86",
+          "#b5b0aa",
+          "#d5d0ca",
+          "#f0eeeb"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Home hero headline."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section titles."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Card and project titles."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Default reading text at weight 450."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Uppercase eyebrow labels."
+      },
+      "button": {
+        "displayName": "Button",
+        "purpose": "Primary and text action labels."
+      }
+    },
+    "shadows": [
+      {
+        "name": "nav",
+        "value": "0 4px 24px rgb(0 0 0 / 4%)",
+        "purpose": "Floating header pill."
+      },
+      {
+        "name": "lift",
+        "value": "0 24px 48px rgb(0 0 0 / 8%)",
+        "purpose": "Hero media, project cards, and gallery frames."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-studio",
+        "value": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "purpose": "Button, reveal, and nav transitions."
+      },
+      {
+        "name": "reveal",
+        "value": "0.7s cubic-bezier(0.22, 1, 0.36, 1)",
+        "purpose": "Section reveal and rise-in."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Ink marketing CTA used for Start a project and Send inquiry.",
+      "html": "<button class=\"ds-btn-primary\" type=\"button\">Start a project</button>",
+      "css": ".ds-btn-primary { display: inline-flex; min-height: 44px; align-items: center; justify-content: center; gap: 8px; border-radius: 20px; border: 1.5px solid oklch(0.205 0.004 75); background: oklch(0.205 0.004 75); padding: 8px 24px; color: oklch(0.953 0.006 75); font-family: \"Sofia Sans\", ui-sans-serif, system-ui, sans-serif; font-size: 1rem; font-weight: 500; letter-spacing: -0.02em; line-height: 1.5rem; transition: opacity 300ms cubic-bezier(0.22, 1, 0.36, 1), transform 300ms cubic-bezier(0.22, 1, 0.36, 1); } .ds-btn-primary:hover { opacity: 0.92; } .ds-btn-primary:focus-visible { outline: 2px solid oklch(0.205 0.004 75); outline-offset: 2px; } .ds-btn-primary:active { transform: scale(0.98); } .ds-btn-primary:disabled { pointer-events: none; opacity: 0.5; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "White outlined pill paired with a primary action.",
+      "html": "<button class=\"ds-btn-secondary\" type=\"button\">View source</button>",
+      "css": ".ds-btn-secondary { display: inline-flex; min-height: 44px; align-items: center; justify-content: center; gap: 8px; border-radius: 20px; border: 1.5px solid oklch(0.205 0.004 75); background: oklch(1 0 0); padding: 8px 24px; color: oklch(0.205 0.004 75); font-family: \"Sofia Sans\", ui-sans-serif, system-ui, sans-serif; font-size: 1rem; font-weight: 450; letter-spacing: -0.02em; line-height: 1.5rem; transition: background-color 300ms cubic-bezier(0.22, 1, 0.36, 1), transform 300ms cubic-bezier(0.22, 1, 0.36, 1); } .ds-btn-secondary:hover { background: oklch(0.94 0.01 78); } .ds-btn-secondary:focus-visible { outline: 2px solid oklch(0.205 0.004 75); outline-offset: 2px; } .ds-btn-secondary:active { transform: scale(0.98); } .ds-btn-secondary:disabled { pointer-events: none; opacity: 0.5; }"
+    },
+    {
+      "name": "Text Button",
+      "kind": "button",
+      "refersTo": "button-text",
+      "description": "Quiet text action that underlines on hover.",
+      "html": "<a class=\"ds-btn-text\" href=\"#work\">View selected works</a>",
+      "css": ".ds-btn-text { display: inline-flex; min-height: 44px; align-items: center; color: oklch(0.205 0.004 75); font-family: \"Sofia Sans\", ui-sans-serif, system-ui, sans-serif; font-size: 1rem; font-weight: 500; letter-spacing: -0.02em; text-underline-offset: 4px; text-decoration: none; transition: color 300ms cubic-bezier(0.22, 1, 0.36, 1); } .ds-btn-text:hover { text-decoration: underline; } .ds-btn-text:focus-visible { outline: 2px solid oklch(0.205 0.004 75); outline-offset: 2px; }"
+    },
+    {
+      "name": "Eyebrow",
+      "kind": "chip",
+      "refersTo": "eyebrow",
+      "description": "Uppercase label with a 6px status dot.",
+      "html": "<p class=\"ds-eyebrow\"><span class=\"ds-eyebrow-dot\" aria-hidden=\"true\"></span>Coming soon</p>",
+      "css": ".ds-eyebrow { display: inline-flex; align-items: center; gap: 8px; color: oklch(0.205 0.004 75); font-family: \"Sofia Sans\", ui-sans-serif, system-ui, sans-serif; font-size: 0.875rem; font-weight: 700; letter-spacing: 0.04em; line-height: 1.25rem; text-transform: uppercase; margin: 0; } .ds-eyebrow-dot { width: 6px; height: 6px; border-radius: 50%; background: oklch(0.72 0.16 55); }"
+    },
+    {
+      "name": "Field",
+      "kind": "input",
+      "refersTo": "field",
+      "description": "Pill input used on the contact form.",
+      "html": "<input class=\"ds-field\" type=\"text\" placeholder=\"Your name\" />",
+      "css": ".ds-field { min-height: 44px; width: 100%; border-radius: 999px; border: 1px solid color-mix(in oklab, oklch(0.205 0.004 75) 45%, transparent); background: oklch(1 0 0); padding: 12px 20px; font-family: \"Sofia Sans\", ui-sans-serif, system-ui, sans-serif; font-size: 1rem; line-height: 1.5rem; box-shadow: none; color: oklch(0.205 0.004 75); } .ds-field:focus-visible { outline: 2px solid oklch(0.205 0.004 75); outline-offset: 2px; }"
+    },
+    {
+      "name": "Stadium Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Lifted 40px card used for projects, experience, and contact.",
+      "html": "<article class=\"ds-card\"><h3 class=\"ds-card-title\">MyClub</h3><p class=\"ds-card-body\">A multi-tenant soccer club management platform for managers and players.</p></article>",
+      "css": ".ds-card { background: oklch(0.985 0.003 80); color: oklch(0.205 0.004 75); border-radius: 40px; padding: 24px; box-shadow: 0 24px 48px rgb(0 0 0 / 8%); font-family: \"Sofia Sans\", ui-sans-serif, system-ui, sans-serif; } .ds-card-title { margin: 0; font-size: 1.5rem; line-height: 2rem; font-weight: 500; letter-spacing: -0.02em; } .ds-card-body { margin: 12px 0 0; font-size: 0.875rem; font-weight: 450; color: oklch(0.51 0.004 75); }"
+    },
+    {
+      "name": "Floating Nav",
+      "kind": "nav",
+      "refersTo": "nav",
+      "description": "Surface pill navigation floating below the viewport top.",
+      "html": "<nav class=\"ds-nav\"><a class=\"ds-nav-link ds-nav-link-current\" href=\"#services\">Services</a><a class=\"ds-nav-link\" href=\"#work\">Work</a><a class=\"ds-nav-cta\" href=\"#contact\">Start a project</a></nav>",
+      "css": ".ds-nav { display: inline-flex; align-items: center; gap: 32px; border-radius: 999px; border: 1px solid rgb(255 255 255 / 80%); background: rgb(255 255 255 / 80%); padding: 8px 20px; box-shadow: 0 4px 24px rgb(0 0 0 / 4%); font-family: \"Sofia Sans\", ui-sans-serif, system-ui, sans-serif; } .ds-nav-link { color: oklch(0.51 0.004 75); font-size: 1rem; font-weight: 500; letter-spacing: -0.02em; text-decoration: none; } .ds-nav-link-current { color: oklch(0.205 0.004 75); } .ds-nav-cta { display: inline-flex; min-height: 44px; align-items: center; border-radius: 20px; background: oklch(0.205 0.004 75); color: oklch(0.953 0.006 75); padding: 8px 16px; font-size: 0.875rem; font-weight: 500; text-decoration: none; }"
+    },
+    {
+      "name": "Service Portrait",
+      "kind": "custom",
+      "refersTo": "card",
+      "description": "Circular service image well used on the home services row.",
+      "html": "<div class=\"ds-portrait\" aria-hidden=\"true\"></div>",
+      "css": ".ds-portrait { width: 224px; height: 224px; border-radius: 50%; background: oklch(0.94 0.01 78); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Warm Editorial Studio",
+    "overview": "Brand Neil Studio is an adapted editorial system: a warm putty canvas, ink type, and stadium-radius surfaces. The live CSS keeps canvas, ink, and arc in OKLCH, and reserves white for the floating nav, form fields, and small raised chips. Sofia Sans is the only typeface. Headlines sit at weight 500 with -2% tracking; body copy sits at weight 450.\n\nThe incumbent Mastercard-inspired write-up remains the qualitative ancestor in `.impeccable/design-full.md`. This file records the system the code actually ships: cream surfaces, 20px controls, 40px media and cards, circular service portraits, and a thin arc stroke between those portraits on large screens.",
+    "keyCharacteristics": [
+      "Warm canvas (`oklch(0.953 0.006 75)`) is the page background; white is a reserved surface, not the canvas.",
+      "One family, Sofia Sans, with weight 450 for body and 500 for headlines.",
+      "Radius language is 20px controls, 40px stadium frames, full pills, and perfect circles.",
+      "Primary actions are ink pills; secondary actions are white outlined pills.",
+      "Elevation is atmospheric: a faint nav shadow and a wide lift shadow, never a hard drop."
+    ],
+    "rules": [
+      {
+        "name": "The Reserved White Rule",
+        "body": "White (`oklch(1 0 0)`) is for the floating nav, form fields, and secondary button fills. The page canvas stays warm cream.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Arc Rule",
+        "body": "Arc orange marks attention: eyebrow dots, the service orbit, and the accent token. It is not a marketing-button fill.",
+        "section": "colors"
+      },
+      {
+        "name": "The 450 Body Rule",
+        "body": "Body copy stays at weight 450. Replacing it with 400 flattens the reading tone.",
+        "section": "typography"
+      },
+      {
+        "name": "The One Family Rule",
+        "body": "Do not add a serif, script, or second display face.",
+        "section": "typography"
+      },
+      {
+        "name": "The Soft Halo Rule",
+        "body": "Elevation uses a wide, low-opacity shadow. Hard, tight drops are outside this system.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do use Canvas (`oklch(0.953 0.006 75)`) as the default page background.",
+      "Do set headlines in Sofia Sans weight 500 with -0.02em tracking.",
+      "Do keep body copy at weight 450.",
+      "Do use 20px radius on primary and secondary buttons, and 40px radius on stadium cards and media.",
+      "Do float the nav as a Surface pill below the top of the viewport.",
+      "Do pair eyebrow labels with a 6px status dot.",
+      "Do keep primary CTAs as Ink pills with Canvas text."
+    ],
+    "donts": [
+      "Don't use white as the page background.",
+      "Don't introduce a second typeface.",
+      "Don't use Arc as a marketing-button fill.",
+      "Don't round stadium media or cards at 8–16px.",
+      "Don't drop hard, tight shadows; keep the Nav and Lift vocabulary.",
+      "Don't use uppercase above the 14px eyebrow scale.",
+      "Don't omit the eyebrow status dot."
+    ]
+  },
+  "designMdFingerprint": {
+    "algorithm": "sha256",
+    "normalization": "lf-v1",
+    "digest": "d0aab9351d8ec8d7eadb4a811a8391dd0ef88c42cd3cc0dae5ed0620e913d6b0"
+  }
+}

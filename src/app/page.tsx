@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { ServicesSection } from "@/components/ServicesSection";
 import { ContactContent } from "@/components/ContactContent";
 import { ExperienceBand } from "@/components/ExperienceBand";
+import { FaqSection } from "@/components/FaqSection";
 import { HomeHero } from "@/components/HomeHero";
 import { ProjectsList } from "@/components/ProjectsList";
 import { getProjectSummaries } from "@/lib/project-gallery";
@@ -20,6 +21,7 @@ export default function HomePage() {
       <ServicesSection />
       <ProjectsList variant="stories" projects={getProjectSummaries()} />
       <ExperienceBand />
+      <FaqSection />
       <ContactContent />
     </>
   );

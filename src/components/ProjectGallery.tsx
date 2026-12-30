@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
-import { useReducedMotion } from "framer-motion";
 import {
   Carousel,
   CarouselContent,
@@ -12,18 +11,15 @@ import {
   type CarouselApi,
 } from "@/components/ui/carousel";
 
-const INTERVAL_MS = 5000;
-
 type ProjectGalleryProps = {
   images: string[];
+  alts?: string[] | undefined;
   alt: string;
 };
 
-export function ProjectGallery({ images, alt }: ProjectGalleryProps) {
+export function ProjectGallery({ images, alts, alt }: ProjectGalleryProps) {
   const [api, setApi] = useState<CarouselApi>();
-  const [paused, setPaused] = useState(false);
   const [selectedIndex, setSelectedIndex] = useState(0);
-  const reduceMotion = useReducedMotion();
   const canCycle = images.length > 1;
 
   useEffect(() => {
@@ -40,32 +36,12 @@ export function ProjectGallery({ images, alt }: ProjectGalleryProps) {
     };
   }, [api]);
 
-  useEffect(() => {
-    if (!api || !canCycle || paused || reduceMotion) {
-      return;
-    }
-
-    const id = window.setInterval(() => {
-      api.scrollNext();
-    }, INTERVAL_MS);
-
-    return () => window.clearInterval(id);
-  }, [api, canCycle, paused, reduceMotion, selectedIndex]);
-
   if (images.length === 0) {
     return null;
   }
 
   return (
-    <Carousel
-      opts={{ loop: canCycle, align: "start" }}
-      setApi={setApi}
-      className="mt-10 w-full"
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
-      onFocusCapture={() => setPaused(true)}
-      onBlurCapture={() => setPaused(false)}
-    >
+    <Carousel opts={{ loop: canCycle, align: "start" }} setApi={setApi} className="mt-10 w-full">
       <div className="shadow-lift overflow-hidden rounded-[40px]">
         <CarouselContent className="ml-0">
           {images.map((src, index) => (
@@ -73,11 +49,11 @@ export function ProjectGallery({ images, alt }: ProjectGalleryProps) {
               <div className="relative aspect-16/10 w-full bg-sand">
                 <Image
                   src={src}
-                  alt={`${alt} ${index + 1}`}
+                  alt={alts?.[index] ?? `${alt} ${index + 1}`}
                   fill
                   priority={index === 0}
                   sizes="(min-width: 896px) 896px, 100vw"
-                  className="object-contain"
+                  className="object-cover object-top"
                 />
               </div>
             </CarouselItem>
@@ -86,8 +62,11 @@ export function ProjectGallery({ images, alt }: ProjectGalleryProps) {
       </div>
       {canCycle ? (
         <>
-          <CarouselPrevious className="left-3 z-10 border-border bg-background/80 hover:bg-background" />
-          <CarouselNext className="right-3 z-10 border-border bg-background/80 hover:bg-background" />
+          <CarouselPrevious className="left-3 z-10 size-11 border-border bg-background/80 hover:bg-background" />
+          <CarouselNext className="right-3 z-10 size-11 border-border bg-background/80 hover:bg-background" />
+          <p className="mt-3 text-center text-sm text-muted-foreground">
+            {selectedIndex + 1} of {images.length}
+          </p>
         </>
       ) : null}
     </Carousel>

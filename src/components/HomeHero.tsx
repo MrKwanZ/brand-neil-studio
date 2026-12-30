@@ -18,7 +18,8 @@ export function HomeHero() {
           style={{ animationDelay: "150ms" }}
         >
           I diagnose problems, build full stack products, and refactor the code that is getting in
-          the way.
+          the way. I work with clients who need consultation, a new application, or a codebase
+          audit, with AI as part of that practice.
         </p>
         <div
           className="rise-in mt-8 flex flex-wrap items-center gap-6"
@@ -27,8 +28,8 @@ export function HomeHero() {
           <Link href={sectionHref(contactSection.id)} className="btn-primary">
             Start a project <ArrowRight className="h-4 w-4" />
           </Link>
-          <Link href={sectionHref("work")} className="btn-text">
-            View selected works
+          <Link href={sectionHref("projects")} className="btn-text">
+            View projects
           </Link>
         </div>
         <p

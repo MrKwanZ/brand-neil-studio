@@ -7,27 +7,27 @@ import { contactSection, sectionHref } from "@/lib/sections";
 const steps = [
   {
     title: "Diagnose",
-    body: "Diagnose your constraints, and align on the outcome your business needs to achieve.",
+    body: "I diagnose your constraints and align on the outcome your business needs.",
   },
   {
     title: "Develop",
-    body: "Build and construct the solution under your agreed scope.",
+    body: "I build the solution under the agreed scope.",
   },
   {
     title: "Deliver",
-    body: "Complete your requested solution as your agreed timeline.",
+    body: "I deliver the agreed solution on the agreed timeline.",
   },
 ];
 
 export function WorkingModel() {
   return (
-    <PageSection id="process" labelledBy="process-heading" tone="lifted">
+    <PageSection id="work" labelledBy="process-heading" tone="lifted">
       <Reveal>
         <h2
           id="process-heading"
           className="mt-4 max-w-170 text-4xl leading-10 font-medium text-balance md:text-5xl md:leading-none"
         >
-          My 3D Working Model
+          How I work
         </h2>
       </Reveal>
       <ol className="mt-12 grid gap-6 md:grid-cols-3">

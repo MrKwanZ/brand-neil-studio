@@ -4,10 +4,26 @@ import { PageSection } from "@/components/PageSection";
 import { Reveal } from "@/components/Reveal";
 
 const roles = [
-  { period: "2015 to 2017", title: "Technical Associate", org: "PCCW Solutions Limited" },
-  { period: "2017 to 2018", title: "Programmer", org: "Information Services Department, HKSARG" },
-  { period: "2019 to 2020", title: "Analyst Programmer", org: "MGF Sourcing Far East, Limited" },
-  { period: "2020 to 2026", title: "Technical Specialist", org: "A.S. Watson Group" },
+  {
+    period: "2015 to 2017",
+    title: "Technical Associate",
+    org: "PCCW Solutions Limited",
+  },
+  {
+    period: "2017 to 2018",
+    title: "Programmer",
+    org: "Information Services Department, HKSARG",
+  },
+  {
+    period: "2019 to 2020",
+    title: "Analyst Programmer",
+    org: "MGF Sourcing Far East, Limited",
+  },
+  {
+    period: "2020 to 2026",
+    title: "Technical Specialist",
+    org: "A.S. Watson Group",
+  },
 ];
 
 export function ExperienceBand() {
@@ -23,27 +39,31 @@ export function ExperienceBand() {
             Building scalable applications since 2015
           </h2>
           <p className="mt-4 max-w-170 text-pretty text-muted-foreground">
-            I'm Neil Cheng. Over the decade, I built applications for various corporates, mainly
-            enterprise systems. <br />
-            Scalable architecture, clean code, favorable user experience. These are a few of my
-            favorite things.
+            I&apos;m Neil Cheng. Over the last decade, I built applications for various corporates,
+            mainly enterprise systems. <br /> I work on scalable architecture, clean code, and a usable
+            interface.
           </p>
-          <Link
-            href="https://github.com/MrKwanZ"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn-primary mt-8"
-          >
-            <Image
-              src="/github.svg"
-              alt=""
-              width={16}
-              height={16}
-              aria-hidden
-              className="size-4 brightness-0 invert"
-            />
-            View My GitHub
-          </Link>
+          <div className="mt-8 flex flex-wrap items-center gap-4">
+            <Link href="/#contact" className="btn-primary">
+              Start a project
+            </Link>
+            <a
+              href="https://github.com/MrKwanZ"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-secondary"
+            >
+              <Image
+                src="/github.svg"
+                alt=""
+                width={16}
+                height={16}
+                aria-hidden
+                className="size-4"
+              />
+              View my GitHub
+            </a>
+          </div>
         </Reveal>
         <ol className="grid gap-4 sm:grid-cols-2">
           {roles.map((role, index) => (

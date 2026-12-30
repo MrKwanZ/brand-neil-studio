@@ -2,10 +2,7 @@
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 
-const lines = [
-  "One-stop service.",
-  "All based on your needs.",
-];
+const lines = ["I diagnose, build, or refactor.", "You get a clear path and a working result."];
 
 export function TaglineReveal() {
   return (

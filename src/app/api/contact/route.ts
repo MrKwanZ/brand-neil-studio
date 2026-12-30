@@ -1,8 +1,9 @@
 import { NextResponse } from "next/server";
 import { Resend } from "resend";
 import { contactSchema, projectTypeLabel } from "@/lib/contact";
+import { site } from "@/lib/site";
 
-const CONTACT_TO_EMAIL = process.env["CONTACT_TO_EMAIL"] ?? "neilhkcheng@gmail.com";
+const CONTACT_TO_EMAIL = process.env["CONTACT_TO_EMAIL"] ?? site.email;
 const CONTACT_FROM_EMAIL =
   process.env["CONTACT_FROM_EMAIL"] ?? "Neil Studio <onboarding@resend.dev>";
 
@@ -14,13 +15,20 @@ function escapeHtml(value: string) {
     .replaceAll('"', "&quot;");
 }
 
+function sendFailure(message: string, status = 503) {
+  return NextResponse.json({ ok: false, error: message }, { status });
+}
+
 export async function POST(request: Request) {
   let body: unknown;
 
   try {
     body = await request.json();
   } catch {
-    return NextResponse.json({ ok: false }, { status: 500 });
+    return NextResponse.json(
+      { ok: false, error: "The inquiry could not be read. Please try again." },
+      { status: 400 },
+    );
   }
 
   const parsed = contactSchema.safeParse(body);
@@ -36,7 +44,9 @@ export async function POST(request: Request) {
 
   if (!apiKey) {
     console.error("RESEND_API_KEY is not set.");
-    return NextResponse.json({ ok: false }, { status: 500 });
+    return sendFailure(
+      `The inquiry could not be sent. Please email ${site.email} or try again later.`,
+    );
   }
 
   const { name, email, projectType, challenge } = parsed.data;
@@ -59,7 +69,9 @@ export async function POST(request: Request) {
 
   if (error) {
     console.error("Failed to send contact email:", error);
-    return NextResponse.json({ ok: false }, { status: 500 });
+    return sendFailure(
+      `The inquiry could not be sent. Please email ${site.email} or try again later.`,
+    );
   }
 
   return NextResponse.json({ ok: true });

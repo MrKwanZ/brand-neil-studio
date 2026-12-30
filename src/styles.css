@@ -290,7 +290,7 @@ html.js .service-orbit[data-visible="true"] path {
 }
 
 .tagline-word {
-  color: color-mix(in oklab, var(--foreground) 30%, transparent);
+  color: color-mix(in oklab, var(--foreground) 72%, transparent);
   transition-property: color;
   transition-duration: 500ms;
   transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);

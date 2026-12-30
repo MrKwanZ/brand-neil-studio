@@ -4,6 +4,7 @@ import type { StaticImageData } from "next/image";
 import {
   evidenceLabel,
   projects,
+  sortProjectsForShowcase,
   type Project,
   type ProjectAvailability,
   type ProjectKind,
@@ -39,7 +40,7 @@ export function getProjectGallery(folder: string): string[] {
 }
 
 export function getProjectSummaries(): ProjectCard[] {
-  return projects.map((project) => ({
+  return sortProjectsForShowcase(projects).map((project) => ({
     slug: project.slug,
     title: project.title,
     category: project.category,

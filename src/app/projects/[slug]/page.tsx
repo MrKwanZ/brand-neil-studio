@@ -7,12 +7,7 @@ import { Eyebrow } from "@/components/PageSection";
 import { Reveal } from "@/components/Reveal";
 import { ProjectGallery } from "@/components/ProjectGallery";
 import { TechIcon } from "@/components/TechIcon";
-import {
-  availabilityCopy,
-  getProject,
-  getProjectNeighbors,
-  projects,
-} from "@/lib/projects";
+import { availabilityCopy, getProject, getProjectNeighbors, projects } from "@/lib/projects";
 import { getProjectGallery } from "@/lib/project-gallery";
 
 type ProjectPageProps = {
@@ -44,10 +39,21 @@ export async function generateMetadata({ params }: ProjectPageProps): Promise<Me
     };
   }
 
+  const pageTitle = `${project.title} — Brand Neil Studio`;
+
   return {
-    title: { absolute: `${project.title} — Neil` },
+    title: { absolute: pageTitle },
     description: project.summary,
     alternates: { canonical: `/projects/${project.slug}` },
+    openGraph: {
+      title: pageTitle,
+      description: project.summary,
+      url: `/projects/${project.slug}`,
+    },
+    twitter: {
+      title: pageTitle,
+      description: project.summary,
+    },
   };
 }
 
@@ -67,13 +73,19 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
       <nav aria-label="Breadcrumb">
         <ol className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
           <li>
-            <Link href="/" className="transition-colors duration-300 hover:text-foreground">
+            <Link
+              href="/"
+              className="inline-flex min-h-11 items-center transition-colors duration-300 hover:text-foreground"
+            >
               Home
             </Link>
           </li>
           <li aria-hidden="true">/</li>
           <li>
-            <Link href="/projects" className="transition-colors duration-300 hover:text-foreground">
+            <Link
+              href="/projects"
+              className="inline-flex min-h-11 items-center transition-colors duration-300 hover:text-foreground"
+            >
               Projects
             </Link>
           </li>
@@ -85,9 +97,6 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
       </nav>
 
       <Reveal>
-        <Link href="/projects" className="btn-text mt-8">
-          <ArrowLeft className="h-4 w-4" /> All public work
-        </Link>
         <div className="mt-6">
           <Eyebrow tone={availabilityCopy[project.availability].tone}>
             {availabilityCopy[project.availability].label}
@@ -100,7 +109,11 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
       </Reveal>
 
       {gallery.length > 0 ? (
-        <ProjectGallery images={gallery} alt={`${project.title} product screen`} />
+        <ProjectGallery
+          images={gallery}
+          alts={project.galleryAlts}
+          alt={`${project.title} product screen`}
+        />
       ) : (
         <Image
           src={project.image}
@@ -124,7 +137,9 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
             </Reveal>
           ))}
           <Reveal delay={300}>
-            <h2 className="text-2xl leading-8 font-medium">What shipped</h2>
+            <h2 className="text-2xl leading-8 font-medium">
+              {project.availability === "coming-soon" ? "What is in progress" : "What shipped"}
+            </h2>
             <ul className="mt-4 space-y-3">
               {project.highlights.map((item) => (
                 <li key={item} className="flex gap-3 text-sm text-pretty text-muted-foreground">
@@ -151,11 +166,11 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
                 rel="noopener noreferrer"
                 className="btn-primary"
               >
-                See it in Action
+                See it in action
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </a>
             ) : null}
-            <Link
+            <a
               href={project.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
@@ -163,12 +178,18 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
             >
               <Image src="/github.svg" alt="" width={20} height={20} aria-hidden />
               View source
-            </Link>
+            </a>
           </div>
+          {project.liveNote ? (
+            <p className="mt-3 text-sm text-muted-foreground">{project.liveNote}</p>
+          ) : null}
         </Reveal>
       </div>
 
-      <nav aria-label="More work" className="mt-16 grid gap-4 sm:grid-cols-2">
+      <nav
+        aria-label="More work"
+        className={`mt-16 grid gap-4 ${previous && next ? "sm:grid-cols-2" : ""}`}
+      >
         {previous ? (
           <Link href={`/projects/${previous.slug}`} className="rounded-[40px] bg-card p-6">
             <span className="text-sm text-muted-foreground">Previous</span>
@@ -176,9 +197,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
               <ArrowLeft className="h-4 w-4" /> {previous.title}
             </span>
           </Link>
-        ) : (
-          <span />
-        )}
+        ) : null}
         {next ? (
           <Link
             href={`/projects/${next.slug}`}
@@ -198,7 +217,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
             Have a system that needs this kind of work?
           </h2>
           <Link href="/#contact" className="btn-primary mt-6">
-            Start here
+            Start a project
           </Link>
         </div>
       </Reveal>
